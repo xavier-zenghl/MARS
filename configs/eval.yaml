@@ -1,0 +1,8 @@
+data:
+  root: "data"
+  split: "test"
+
+eval_mode: "single_view"  # or "active_sensing"
+mffp_ckpt: null  # required
+dqn_ckpt: null   # required for active_sensing mode
+output_dir: "results"

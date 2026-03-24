@@ -1,0 +1,116 @@
+# Model
+model:
+  d_model: 512
+  nhead: 8
+  num_transformer_layers: 6
+  num_seed_points: 128
+  pc_feat_dim: 256
+  resnet_pretrained: true
+
+# Data
+data:
+  root: "data"
+  movable_root: "data_movable"
+  split_dir: "all"
+  image_size: 224
+  num_points: 2048
+  num_views: 16
+
+  # View-level split configuration
+  view_split:
+    enabled: true
+    strategy: "fixed_ratio"
+    train_ratio: 0.70
+    val_ratio: 0.15
+    test_ratio: 0.15
+    min_views_per_split: 1
+    apply_to_multiview: false
+
+  categories:
+    revolute: [Laptop, Door, Fridge, Microwave, Toilet, FoldingChair, Window, Safe, Oven, WashingMachine]
+    prismatic: [Drawer, StorageFurniture, Table, TrashCan]
+
+# Training common
+training:
+  seed: 42
+  num_workers: 4
+  pin_memory: true
+  log_interval: 50
+  save_interval: 5
+
+# End-to-end training (recommended, matches original)
+e2e:
+  epochs: 300
+  batch_size: 16
+  lr: 1.0e-4
+  weight_decay: 0.05
+  warmup_epochs: 10
+  loss_weights:
+    mov: 1.0
+    type: 1.0
+    ori: 1.0
+    pos: 1.0
+    state: 1.0
+
+# Stage 1: Movability (for staged training)
+stage1:
+  epochs: 50
+  batch_size: 16
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+
+# Stage 2: Joint Parameters (for staged training)
+stage2:
+  epochs: 100
+  batch_size: 16
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  loss_weights:
+    type: 1.0
+    ori: 1.0
+    pos: 1.0
+    state: 1.0
+
+# Stage 3: Perception Score (for staged training)
+stage3:
+  epochs: 30
+  batch_size: 16
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+
+# Stage 4: DQN
+dqn:
+  total_steps: 50000
+  batch_size: 64
+  lr: 1.0e-4
+  gamma: 0.99
+  epsilon_start: 1.0
+  epsilon_end: 0.1
+  epsilon_decay_steps: 30000
+  replay_buffer_size: 10000
+  target_update_freq: 100
+  reward_lambda: 0.1
+  max_episode_steps: 5
+
+# Evaluation
+eval:
+  batch_size: 32
+  active_sensing_steps: 5
+
+# Environment
+env:
+  camera_width: 600
+  camera_height: 600
+  num_viewpoints: 16
+  elevations: [30, 60]
+  num_azimuths: 8
+
+# Logging
+logging:
+  use_wandb: false
+  project: "MARS"
+  log_dir: "logs"
+
+# Checkpoints
+checkpoint:
+  save_dir: "checkpoints"

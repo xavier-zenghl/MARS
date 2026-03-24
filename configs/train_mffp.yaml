@@ -1,0 +1,12 @@
+# Inherits from default.yaml, overrides for MFFP training
+data:
+  root: "data"
+  split: "train"
+  val_split: "val"
+  mode: "single_view"
+
+output_dir: "checkpoints"
+resume: null  # path to resume checkpoint
+stage: 1  # 1, 2, or 3
+stage1_ckpt: null  # required for stage 2
+stage2_ckpt: null  # required for stage 3

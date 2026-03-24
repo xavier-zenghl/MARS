@@ -1,0 +1,16 @@
+.worktrees/
+.claude/
+docs/plans/
+paper/
+data/
+data_movable/
+checkpoints/
+wandb/
+.pytest_cache/
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.eggs/
+*.so

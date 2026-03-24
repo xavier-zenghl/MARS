@@ -1,0 +1,21 @@
+name: mars
+channels:
+  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge/
+  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main/
+dependencies:
+  - python=3.9
+  - numpy<2
+  - scipy
+  - pip
+  - pip:
+    - torch==2.0.1+cu118
+    - torchvision==0.15.2+cu118
+    - --extra-index-url https://download.pytorch.org/whl/cu118
+    - sapien>=3.0
+    - wandb
+    - pyyaml
+    - tqdm
+    - open3d
+    - transforms3d
+    # pointnet2_ops requires source build:
+    # pip install git+https://github.com/erikwijmans/Pointnet2_PyTorch.git#subdirectory=pointnet2_ops_lib

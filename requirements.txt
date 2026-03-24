@@ -1,0 +1,11 @@
+torch>=2.0
+torchvision
+numpy
+scipy
+pyyaml
+tqdm
+wandb
+open3d
+transforms3d
+sapien>=3.0
+pointnet2_ops
